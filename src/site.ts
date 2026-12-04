@@ -17,3 +17,7 @@ export const nav = [
   { href: '#studio', label: 'Studio' },
   { href: '#journal', label: 'Journal' },
 ];
+
+// A list row's image as the url string `bcmsImage` takes for its fallback: the CMS stores a row's
+// image as `{ url, altText }`, and an object fallback is returned as-is (it renders "[object Object]").
+export const imageUrl = (src: unknown): string => (typeof src === 'string' ? src : (src as { url?: string } | null)?.url ?? '');

@@ -1,5 +1,6 @@
 ---
 import bcmsHome from "../../bcms-content/home.json";
+import { imageUrl } from '../site';
 import { bcms, bcmsImage, bcmsRows, bcmsStyleText } from "../bcms-content";
 const partners = [
   { name: 'Vela Air', year: 9, line: 'From the booking flow to the boarding gate.', alt: 'A sunset sky and a wing seen through an airplane window', src: 'https://images.unsplash.com/photo-1594386245199-289c2fe0bd0a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8YWlycGxhbmUlMjB3aW5kb3clMjBza3klMjBzdW5zZXR8ZW58MXwxfHx8MTc5MTIwOTcyOHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=730&h=913&q=60' },
@@ -44,7 +45,7 @@ const partners = [
       <ul class="again__wheel" data-8b-items=":scope > .partner">
         {bcmsRows(bcmsHome, "clients-partners", partners).map((partner, i) => (
           <li class="partner">
-            <div class="partner__card"><img class="partner__img" src={bcmsImage(bcmsHome, `clients-partners[${i}].src`, partner.src)} width="900" height="1125" alt={partner.alt} loading="lazy" data-bcms-field={`clients-partners[${i}].src`} data-bcms-kind="image" data-bcms-props={`clients-partners[${i}].alt|text|alt`} data-bcms-style="2" style={bcmsStyleText(bcmsHome, `clients-partners[${i}].src`)}>
+            <div class="partner__card"><img class="partner__img" src={bcmsImage(bcmsHome, `clients-partners[${i}].src`, imageUrl(partner.src))} width="900" height="1125" alt={partner.alt} loading="lazy" data-bcms-field={`clients-partners[${i}].src`} data-bcms-kind="image" data-bcms-props={`clients-partners[${i}].alt|text|alt`} data-bcms-style="2" style={bcmsStyleText(bcmsHome, `clients-partners[${i}].src`)}>
             <div class="partner__text"><span class="m-badge partner__year"><span data-bcms-field="clients-year-label" data-bcms-kind="text" data-bcms-style="2" style={bcmsStyleText(bcmsHome, "clients-year-label")}>{bcms(bcmsHome, "clients-year-label", "Year")}</span> <span data-bcms-field={`clients-partners[${i}].year`} data-bcms-kind="text" data-bcms-style="2" style={bcmsStyleText(bcmsHome, `clients-partners[${i}].year`)}>{partner.year}</span></span><h3 class="m-text-4 partner__name" data-bcms-field={`clients-partners[${i}].name`} data-bcms-kind="text" data-bcms-style="2" style={bcmsStyleText(bcmsHome, `clients-partners[${i}].name`)}>{partner.name}</h3><p class="m-text partner__line" data-bcms-field={`clients-partners[${i}].line`} data-bcms-kind="text" data-bcms-style="2" style={bcmsStyleText(bcmsHome, `clients-partners[${i}].line`)}>{partner.line}</p></div></div>
           </li>
         ))}
