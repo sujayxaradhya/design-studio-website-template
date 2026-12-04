@@ -31,8 +31,8 @@ const credit = { label: bcmsLayout("footer:footer.credit.label", "8B"), href: bc
     {columns.map((column, i) => {
       const Column = i === 0 ? 'nav' : 'div';
       return <Column class="footer__col" {...(i === 0 ? { 'aria-label': bcmsLayout("footer:footer.nav-label", "Footer"), 'data-bcms-props': "layout:footer:footer.nav-label|text|aria-label" } : {})}>
-        <p class="m-text-6 footer__label" data-bcms-layout-field={`layout:footer:groups[${i}].title`} data-bcms-kind="text">{column.title}</p>
-        {(column.links ?? []).map((link, j) => <a data-8b-placeholder={kind(link.href)} class="m-link-2" href={link.href} data-bcms-layout-field={`layout:footer:groups[${i}].links[${j}].label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:footer:groups[${i}].links[${j}].link|url|href`}>{link.label}</a>)}
+        <p class="m-text-6 footer__label" data-bcms-layout-field={`layout:footer:groups[${i}].groups.title`} data-bcms-kind="text">{column.title}</p>
+        {(column.links ?? []).map((link, j) => <a data-8b-placeholder={kind(link.href)} class="m-link-2" href={link.href} data-bcms-layout-field={`layout:footer:groups[${i}].groups.links[${j}].groups.links.label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:footer:groups[${i}].groups.links[${j}].groups.links.link|url|href`}>{link.label}</a>)}
       </Column>;
     })}
     <form data-8b-placeholder="form" class="footer__news" novalidate>

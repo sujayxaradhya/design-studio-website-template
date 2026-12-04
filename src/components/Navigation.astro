@@ -11,7 +11,7 @@ const menuLinks = bcmsLayoutRows("modals:links", [...nav, { href: '#contact', la
   <a class="nav__brand" href="#hero" aria-label={bcmsLayout("navigation:navigation.home-link-label", "Onda, back to the top")} data-bcms-props="layout:navigation:navigation.home-link-label|text|aria-label"><span data-bcms-layout-field="layout:navigation:navigation.logo-text" data-bcms-kind="text">{bcmsLayout("navigation:navigation.logo-text", "Onda")}</span><span class="m-dot" aria-hidden="true"></span></a>
   <nav class="nav__links" aria-label={bcmsLayout("navigation:navigation.nav-label", "Main")} data-bcms-props="layout:navigation:navigation.nav-label|text|aria-label">
     <ul data-8b-items=":scope > li">
-      {links.map((link, i) => <li><a class="m-link-2" href={link.href} data-bcms-layout-field={`layout:navigation:links[${i}].label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:navigation:links[${i}].link|url|href`}>{link.label}</a></li>)}
+      {links.map((link, i) => <li><a class="m-link-2" href={link.href} data-bcms-layout-field={`layout:navigation:links[${i}].links.label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:navigation:links[${i}].link|url|href`}>{link.label}</a></li>)}
     </ul>
   </nav>
   <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label" data-bcms-layout-field="layout:navigation:navigation.cta-label" data-bcms-kind="text">{bcmsLayout("navigation:navigation.cta-label", "Start a project")}</span></a>
@@ -19,7 +19,7 @@ const menuLinks = bcmsLayoutRows("modals:links", [...nav, { href: '#contact', la
   <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={bcmsLayout("modals:modals.menu-dialog-label", "Menu")} hidden data-bcms-props="layout:modals:modals.menu-dialog-label|text|aria-label">
     <div class="menu__top"><button class="m-icon menu__close" type="button" aria-label={bcmsLayout("modals:modals.close-label", "Close the menu")} data-bcms-props="layout:modals:modals.close-label|text|aria-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
     <ul class="menu__list" data-8b-items=":scope > li">
-      {menuLinks.map((link, i) => <li><a href={link.href}><span data-bcms-layout-field={`layout:modals:links[${i}].label`} data-bcms-kind="text" data-bcms-label="Label">{link.label}</span><span class="m-dot" aria-hidden="true"></span></a></li>)}
+      {menuLinks.map((link, i) => <li><a href={link.href}><span data-bcms-layout-field={`layout:modals:links[${i}].links.label`} data-bcms-kind="text" data-bcms-label="Label">{link.label}</span><span class="m-dot" aria-hidden="true"></span></a></li>)}
     </ul>
     <p class="m-text menu__foot" data-bcms-layout-field="layout:modals:modals.menu-contact" data-bcms-kind="text">{bcmsLayout("modals:modals.menu-contact", "hello@onda.example · Lisbon and Brooklyn")}</p>
   </div>
