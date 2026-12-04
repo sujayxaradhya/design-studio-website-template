@@ -1,25 +1,27 @@
 ---
-import { bcmsLayout } from "../bcms-content";
-import { email, nav } from '../site';
+import { bcmsLayout, bcmsLayoutRows } from "../bcms-content";
+import { nav } from '../site';
+
+const links = bcmsLayoutRows("navigation:links", nav, { label: "label", href: ["link", "href"] });
+const menuLinks = bcmsLayoutRows("modals:links", [...nav, { href: '#contact', label: 'Contact' }], { label: "label" });
 
 ---
 <!-- navigation: fixed top bar: wordmark, section links, Start a project button; phone menu overlay -->
 <header id="navigation" class="nav" data-8b-section="navigation">
-  <a class="nav__brand" href={bcmsLayout("navigation:nav__brand.link.href", "#hero", "href")} aria-label={bcmsLayout("navigation:nav__brand.aria", "Onda, back to the top")} data-bcms-props="layout:navigation:nav__brand.link.href|url|href;layout:navigation:nav__brand.aria|text|aria-label"><span data-bcms-layout-field="layout:navigation:nav__brand.link.label" data-bcms-kind="text">{bcmsLayout("navigation:nav__brand.link.label", "Onda")}</span><span class="m-dot" aria-hidden="true"></span></a>
-  <nav class="nav__links" aria-label={bcmsLayout("navigation:nav__links.aria", "Main")} data-bcms-props="layout:navigation:nav__links.aria|text|aria-label">
+  <a class="nav__brand" href="#hero" aria-label={bcmsLayout("navigation:navigation.home-link-label", "Onda, back to the top")} data-bcms-props="layout:navigation:navigation.home-link-label|text|aria-label"><span data-bcms-layout-field="layout:navigation:navigation.logo-text" data-bcms-kind="text">{bcmsLayout("navigation:navigation.logo-text", "Onda")}</span><span class="m-dot" aria-hidden="true"></span></a>
+  <nav class="nav__links" aria-label={bcmsLayout("navigation:navigation.nav-label", "Main")} data-bcms-props="layout:navigation:navigation.nav-label|text|aria-label">
     <ul data-8b-items=":scope > li">
-      {nav.map((link, i) => <li><a class="m-link-2" href={bcmsLayout(`navigation:nav[${i}].href`, link.href, "href")} data-bcms-layout-field={`layout:navigation:nav[${i}].label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:navigation:nav[${i}].href|url|href`}>{bcmsLayout(`navigation:nav[${i}].label`, link.label)}</a></li>)}
+      {links.map((link, i) => <li><a class="m-link-2" href={link.href} data-bcms-layout-field={`layout:navigation:links[${i}].label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:navigation:links[${i}].link|url|href`}>{link.label}</a></li>)}
     </ul>
   </nav>
-  <a class="m-btn nav__cta" href={bcmsLayout("navigation:m-btn.link.href", "#contact", "href")} data-bcms-props="layout:navigation:m-btn.link.href|url|href"><span class="m-btn__label" data-bcms-layout-field="layout:navigation:m-btn__label.text" data-bcms-kind="text">{bcmsLayout("navigation:m-btn__label.text", "Start a project")}</span></a>
-  <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn__label" data-bcms-layout-field="layout:navigation:m-btn__label.text-2" data-bcms-kind="text">{bcmsLayout("navigation:m-btn__label.text-2", "Menu")}</span></button>
-  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={bcmsLayout("navigation:menu.aria", "Menu")} hidden data-bcms-props="layout:navigation:menu.aria|text|aria-label">
-    <div class="menu__top"><button class="m-icon menu__close" type="button" aria-label={bcmsLayout("navigation:m-icon.aria", "Close the menu")} data-bcms-props="layout:navigation:m-icon.aria|text|aria-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
+  <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label" data-bcms-layout-field="layout:navigation:navigation.cta-label" data-bcms-kind="text">{bcmsLayout("navigation:navigation.cta-label", "Start a project")}</span></a>
+  <button class="m-btn-2 nav__menu" type="button" aria-expanded="false" aria-controls="menu"><span class="m-btn__label" data-bcms-layout-field="layout:navigation:navigation.menu-label" data-bcms-kind="text">{bcmsLayout("navigation:navigation.menu-label", "Menu")}</span></button>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label={bcmsLayout("modals:modals.menu-dialog-label", "Menu")} hidden data-bcms-props="layout:modals:modals.menu-dialog-label|text|aria-label">
+    <div class="menu__top"><button class="m-icon menu__close" type="button" aria-label={bcmsLayout("modals:modals.close-label", "Close the menu")} data-bcms-props="layout:modals:modals.close-label|text|aria-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13"/></svg></button></div>
     <ul class="menu__list" data-8b-items=":scope > li">
-      {nav.map((link, i) => <li><a href={bcmsLayout(`navigation:nav[${i}].href`, link.href, "href")} data-bcms-props={`layout:navigation:nav[${i}].href|url|href`}><span data-bcms-layout-field={`layout:navigation:nav[${i}].label`} data-bcms-kind="text" data-bcms-label="Label">{bcmsLayout(`navigation:nav[${i}].label`, link.label)}</span><span class="m-dot" aria-hidden="true"></span></a></li>)}
-      <li><a href={bcmsLayout("navigation:menu.contact-href", "#contact", "href")} data-bcms-props="layout:navigation:menu.contact-href|url|href"><span data-bcms-layout-field="layout:navigation:menu.contact" data-bcms-kind="text">{bcmsLayout("navigation:menu.contact", "Contact")}</span><span class="m-dot" aria-hidden="true"></span></a></li>
+      {menuLinks.map((link, i) => <li><a href={link.href}><span data-bcms-layout-field={`layout:modals:links[${i}].label`} data-bcms-kind="text" data-bcms-label="Label">{link.label}</span><span class="m-dot" aria-hidden="true"></span></a></li>)}
     </ul>
-    <p class="m-text menu__foot"><span data-bcms-layout-field="layout:navigation:menu.email" data-bcms-kind="text">{bcmsLayout("navigation:menu.email", email)}</span> <span data-bcms-layout-field="layout:navigation:m-text.text" data-bcms-kind="text">{bcmsLayout("navigation:m-text.text", "· Lisbon and Brooklyn")}</span></p>
+    <p class="m-text menu__foot" data-bcms-layout-field="layout:modals:modals.menu-contact" data-bcms-kind="text">{bcmsLayout("modals:modals.menu-contact", "hello@onda.example · Lisbon and Brooklyn")}</p>
   </div>
 </header>
 

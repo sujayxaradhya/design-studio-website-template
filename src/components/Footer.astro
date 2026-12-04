@@ -2,12 +2,15 @@
 import { bcmsLayout, bcmsLayoutRows } from "../bcms-content";
 import { careers, email, nav, offices, tel } from '../site';
 
-const social = [
-  { url: 'https://www.instagram.com/', network: 'Instagram' },
-  { url: 'https://www.linkedin.com/', network: 'LinkedIn' },
-  { url: 'https://vimeo.com/', network: 'Vimeo' },
-];
 const phone = offices[0].phone;
+const columns = bcmsLayoutRows("footer:groups", [
+  { title: 'Explore', links: nav },
+  { title: 'Talk', links: [{ href: `mailto:${email}`, label: email }, { href: `mailto:${careers}`, label: careers }, { href: tel(phone), label: phone }] },
+  { title: 'Follow', links: [{ href: 'https://www.instagram.com/', label: 'Instagram' }, { href: 'https://www.linkedin.com/', label: 'LinkedIn' }, { href: 'https://vimeo.com/', label: 'Vimeo' }] },
+], { title: "title", links: ["links", { label: "label", href: ["link", "href"] }] });
+// The template's own placeholder kind for each link, read off its address.
+const kind = (href: string) => href.startsWith('mailto:') ? 'email' : href.startsWith('tel:') ? 'phone' : /^https?:/.test(href) ? 'social' : undefined;
+const credit = { label: bcmsLayout("footer:footer.credit.label", "8B"), href: bcmsLayout("footer:footer.credit.href", "https://8b.com/", "href") };
 ---
 <!-- footer: closing greeting "Bye" with the round photo full stop, link columns, newsletter, copyright and the Design: 8B credit (animation: scene:footer) -->
 <style is:inline data-8b-part="scene:footer">
@@ -23,34 +26,27 @@ const phone = offices[0].phone;
 }
 </style>
 <footer id="footer" data-8b-section="footer">
-  <p class="m-text-2 footer__bye" style="--len:3"><span class="footer__word" data-bcms-layout-field="layout:footer:footer__word.text" data-bcms-kind="text">{bcmsLayout("footer:footer__word.text", "Bye")}</span><span class="footer__period" aria-hidden="true"><span class="footer__aperture"><img class="footer__img" src={bcmsLayout("footer:footer__img.image", "https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=470&h=470&q=60")} width="1200" height="1200" alt="" data-bcms-layout-field="layout:footer:footer__img.image" data-bcms-kind="image"><span class="footer__tint"></span></span></span></p>
+  <p class="m-text-2 footer__bye" style="--len:3"><span class="footer__word" data-bcms-layout-field="layout:footer:footer.sign-off" data-bcms-kind="text">{bcmsLayout("footer:footer.sign-off", "Bye")}</span><span class="footer__period" aria-hidden="true"><span class="footer__aperture"><img class="footer__img" src={bcmsLayout("footer:footer.sign-off-image", "https://images.unsplash.com/photo-1754738381783-f9a2847bfef2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cHVycGxlJTIwYWJzdHJhY3QlMjAzZCUyMHNoYXBlfGVufDF8Mnx8fDE3OTEyMDk2Mjd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=470&h=470&q=60")} width="1200" height="1200" alt="" data-bcms-layout-field="layout:footer:footer.sign-off-image" data-bcms-kind="image"><span class="footer__tint"></span></span></span></p>
   <div class="footer__grid">
-    <nav class="footer__col" aria-label={bcmsLayout("footer:footer__col.aria", "Footer")} data-bcms-props="layout:footer:footer__col.aria|text|aria-label">
-      <p class="m-text-6 footer__label" data-bcms-layout-field="layout:footer:m-text-6.text" data-bcms-kind="text">{bcmsLayout("footer:m-text-6.text", "Explore")}</p>
-      {nav.map((link, i) => <a class="m-link-2" href={bcmsLayout(`footer:nav[${i}].href`, link.href, "href")} data-bcms-layout-field={`layout:footer:nav[${i}].label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:footer:nav[${i}].href|url|href`}>{bcmsLayout(`footer:nav[${i}].label`, link.label)}</a>)}
-    </nav>
-    <div class="footer__col">
-      <p class="m-text-6 footer__label" data-bcms-layout-field="layout:footer:m-text-6.text-2" data-bcms-kind="text">{bcmsLayout("footer:m-text-6.text-2", "Talk")}</p>
-      <a data-8b-placeholder="email" class="m-link-2" href={`mailto:${bcmsLayout("footer:talk.email", email)}`} data-bcms-layout-field="layout:footer:talk.email" data-bcms-kind="text">{bcmsLayout("footer:talk.email", email)}</a>
-      <a data-8b-placeholder="email" class="m-link-2" href={`mailto:${bcmsLayout("footer:talk.careers", careers)}`} data-bcms-layout-field="layout:footer:talk.careers" data-bcms-kind="text">{bcmsLayout("footer:talk.careers", careers)}</a>
-      <a data-8b-placeholder="phone" class="m-link-2" href={tel(bcmsLayout("footer:talk.phone", phone))} data-bcms-layout-field="layout:footer:talk.phone" data-bcms-kind="text">{bcmsLayout("footer:talk.phone", phone)}</a>
-    </div>
-    <div class="footer__col">
-      <p class="m-text-6 footer__label" data-bcms-layout-field="layout:footer:m-text-6.text-3" data-bcms-kind="text">{bcmsLayout("footer:m-text-6.text-3", "Follow")}</p>
-      {bcmsLayoutRows("footer:social", social).map((link, i) => <a data-8b-placeholder="social" class="m-link-2" href={typeof link.url === "string" ? link.url : (link.url as { href?: string })?.href} data-bcms-layout-field={`layout:footer:social[${i}].network`} data-bcms-kind="text" data-bcms-props={`layout:footer:social[${i}].url|url|href`}>{link.network}</a>)}
-    </div>
+    {columns.map((column, i) => {
+      const Column = i === 0 ? 'nav' : 'div';
+      return <Column class="footer__col" {...(i === 0 ? { 'aria-label': bcmsLayout("footer:footer.nav-label", "Footer"), 'data-bcms-props': "layout:footer:footer.nav-label|text|aria-label" } : {})}>
+        <p class="m-text-6 footer__label" data-bcms-layout-field={`layout:footer:groups[${i}].title`} data-bcms-kind="text">{column.title}</p>
+        {(column.links ?? []).map((link, j) => <a data-8b-placeholder={kind(link.href)} class="m-link-2" href={link.href} data-bcms-layout-field={`layout:footer:groups[${i}].links[${j}].label`} data-bcms-kind="text" data-bcms-label="Label" data-bcms-props={`layout:footer:groups[${i}].links[${j}].link|url|href`}>{link.label}</a>)}
+      </Column>;
+    })}
     <form data-8b-placeholder="form" class="footer__news" novalidate>
-      <label class="m-text-7" for="news-email"><span data-bcms-layout-field="layout:footer:m-text-7.label" data-bcms-kind="text">{bcmsLayout("footer:m-text-7.label", "Onda in your inbox, once a month")}</span><span class="m-dot" aria-hidden="true"></span></label>
+      <label class="m-text-7" for="news-email"><span data-bcms-layout-field="layout:footer:footer.newsletter-heading" data-bcms-kind="text">{bcmsLayout("footer:footer.newsletter-heading", "Onda in your inbox, once a month")}</span><span class="m-dot" aria-hidden="true"></span></label>
       <div class="footer__field">
-        <input class="m-field" id="news-email" name="email" type="email" autocomplete="email" placeholder={bcmsLayout("footer:m-field.placeholder", "Your email")} required data-bcms-props="layout:footer:m-field.placeholder|text|placeholder">
-        <button class="m-icon" type="submit" aria-label={bcmsLayout("footer:m-icon.aria", "Subscribe")} data-bcms-props="layout:footer:m-icon.aria|text|aria-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
+        <input class="m-field" id="news-email" name="email" type="email" autocomplete="email" placeholder={bcmsLayout("footer:footer.newsletter-placeholder", "Your email")} required data-bcms-props="layout:footer:footer.newsletter-placeholder|text|placeholder">
+        <button class="m-icon" type="submit" aria-label={bcmsLayout("footer:footer.newsletter-submit", "Subscribe")} data-bcms-props="layout:footer:footer.newsletter-submit|text|aria-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></button>
       </div>
-      <p class="m-text-6 footer__note" role="status" aria-live="polite" data-idle={bcmsLayout("footer:m-text-6.text-4", "No spam, one email a month, unsubscribe in one click.")} data-bcms-layout-field="layout:footer:m-text-6.text-4" data-bcms-kind="text">{bcmsLayout("footer:m-text-6.text-4", "No spam, one email a month, unsubscribe in one click.")}</p>
-      <span hidden data-msg="success" data-bcms-layout-field="layout:footer:newsletter.success" data-bcms-kind="text">{bcmsLayout("footer:newsletter.success", "You are in. See you next month.")}</span>
-      <span hidden data-msg="error" data-bcms-layout-field="layout:footer:newsletter.error" data-bcms-kind="text">{bcmsLayout("footer:newsletter.error", "Please enter a valid email address.")}</span>
+      <p class="m-text-6 footer__note" role="status" aria-live="polite" data-idle={bcmsLayout("footer:footer.newsletter-body", "No spam, one email a month, unsubscribe in one click.")} data-bcms-layout-field="layout:footer:footer.newsletter-body" data-bcms-kind="text">{bcmsLayout("footer:footer.newsletter-body", "No spam, one email a month, unsubscribe in one click.")}</p>
+      <span hidden data-msg="success" data-bcms-layout-field="layout:footer:footer.newsletter-success" data-bcms-kind="text">{bcmsLayout("footer:footer.newsletter-success", "You are in. See you next month.")}</span>
+      <span hidden data-msg="error" data-bcms-layout-field="layout:footer:footer.newsletter-error" data-bcms-kind="text">{bcmsLayout("footer:footer.newsletter-error", "Please enter a valid email address.")}</span>
     </form>
   </div>
-  <div class="footer__legal m-text-6"><p><span data-bcms-layout-field="layout:footer:copyright-line" data-bcms-kind="text">{bcmsLayout("footer:copyright-line", "© 2026 Onda Studio")}</span> · <span data-bcms-layout-field="layout:footer:credit-label" data-bcms-kind="text">{bcmsLayout("footer:credit-label", "Design:")}</span> <a href={bcmsLayout("footer:credit-href", "https://8b.com/", "href")} style="color:inherit" data-8b-credit data-bcms-layout-field="layout:footer:credit-name" data-bcms-kind="text" data-bcms-props="layout:footer:credit-href|url|href">{bcmsLayout("footer:credit-name", "8B")}</a></p><p data-bcms-layout-field="layout:footer:footer__legal.text-2" data-bcms-kind="text">{bcmsLayout("footer:footer__legal.text-2", "Made in Lisbon and Brooklyn")}</p></div>
+  <div class="footer__legal m-text-6"><p><span data-bcms-layout-field="layout:footer:footer.copyright" data-bcms-kind="text">{bcmsLayout("footer:footer.copyright", "© 2026 Onda Studio")}</span> · <span data-bcms-layout-field="layout:footer:footer.credit-label" data-bcms-kind="text">{bcmsLayout("footer:footer.credit-label", "Design:")}</span> <a href={credit.href} style="color:inherit" data-8b-credit data-bcms-layout-field="layout:footer:footer.credit" data-bcms-kind="button">{credit.label}</a></p><p data-bcms-layout-field="layout:footer:footer.tagline" data-bcms-kind="text">{bcmsLayout("footer:footer.tagline", "Made in Lisbon and Brooklyn")}</p></div>
 </footer>
 
 <style is:global>

@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "toolVersion": "0.50.0",
-  "sha": "6d0332c1befa59570b5885942ec9859922345db1",
+  "toolVersion": "0.53.0",
+  "sha": "1439f13896eb0e4fd5d45797d382a9b630f47898",
   "framework": "astro",
   "build": {
     "command": "npm run build",
@@ -18,6 +18,7 @@
       "components": [
         "src/layouts/Layout.astro",
         "src/components/Navigation.astro",
+        "src/components/Footer.astro",
         "src/components/Hero.astro",
         "src/components/ArrowLink.astro",
         "src/components/Statement.astro",
@@ -28,8 +29,7 @@
         "src/components/Studio.astro",
         "src/components/Journal.astro",
         "src/components/Faq.astro",
-        "src/components/Contact.astro",
-        "src/components/Footer.astro"
+        "src/components/Contact.astro"
       ],
       "literals": {
         "text": 0,
@@ -42,13 +42,19 @@
         {
           "id": "sec0",
           "file": "src/pages/index.astro",
-          "start": 884,
-          "end": 892,
-          "line": 22,
+          "start": 870,
+          "end": 911,
+          "line": 21,
           "kind": "component",
           "sectionType": "hero",
           "label": "Hero",
-          "fields": [],
+          "fields": [
+            "hero-image",
+            "hero-lead",
+            "hero-link.href",
+            "hero-link.label",
+            "hero-title"
+          ],
           "component": "src/components/Hero.astro",
           "props": [],
           "repeats": [],
@@ -57,13 +63,18 @@
         {
           "id": "sec1",
           "file": "src/pages/index.astro",
-          "start": 897,
-          "end": 910,
-          "line": 23,
+          "start": 916,
+          "end": 962,
+          "line": 22,
           "kind": "component",
           "sectionType": "statement",
           "label": "Statement",
-          "fields": [],
+          "fields": [
+            "statement-index-label",
+            "statement-lead",
+            "statement-line-1",
+            "statement-line-2"
+          ],
           "component": "src/components/Statement.astro",
           "props": [],
           "repeats": [],
@@ -72,13 +83,21 @@
         {
           "id": "sec2",
           "file": "src/pages/index.astro",
-          "start": 915,
-          "end": 923,
-          "line": 24,
+          "start": 967,
+          "end": 1008,
+          "line": 23,
           "kind": "component",
           "sectionType": "work",
           "label": "Work",
-          "fields": [],
+          "fields": [
+            "work-cases[].alt",
+            "work-cases[].line",
+            "work-cases[].name",
+            "work-cases[].src",
+            "work-cases[].tag",
+            "work-heading",
+            "work-lead"
+          ],
           "component": "src/components/Work.astro",
           "props": [],
           "repeats": [],
@@ -87,13 +106,22 @@
         {
           "id": "sec3",
           "file": "src/pages/index.astro",
-          "start": 928,
-          "end": 937,
-          "line": 25,
+          "start": 1013,
+          "end": 1055,
+          "line": 24,
           "kind": "component",
           "sectionType": "again",
           "label": "Again",
-          "fields": [],
+          "fields": [
+            "clients-heading",
+            "clients-lead",
+            "clients-partners[].alt",
+            "clients-partners[].line",
+            "clients-partners[].name",
+            "clients-partners[].src",
+            "clients-partners[].year",
+            "clients-year-label"
+          ],
           "component": "src/components/Again.astro",
           "props": [],
           "repeats": [],
@@ -102,13 +130,21 @@
         {
           "id": "sec4",
           "file": "src/pages/index.astro",
-          "start": 942,
-          "end": 958,
-          "line": 26,
+          "start": 1060,
+          "end": 1109,
+          "line": 25,
           "kind": "component",
           "sectionType": "capabilities",
           "label": "Capabilities",
-          "fields": [],
+          "fields": [
+            "services-cards[].alt",
+            "services-cards[].line",
+            "services-cards[].src",
+            "services-cards[].tags[]",
+            "services-cards[].title",
+            "services-heading",
+            "services-lead"
+          ],
           "component": "src/components/Capabilities.astro",
           "props": [],
           "repeats": [],
@@ -117,13 +153,18 @@
         {
           "id": "sec5",
           "file": "src/pages/index.astro",
-          "start": 963,
-          "end": 973,
-          "line": 27,
+          "start": 1114,
+          "end": 1157,
+          "line": 26,
           "kind": "component",
           "sectionType": "method",
           "label": "Method",
-          "fields": [],
+          "fields": [
+            "process-heading",
+            "process-lead",
+            "process-steps[].text",
+            "process-steps[].title"
+          ],
           "component": "src/components/Method.astro",
           "props": [],
           "repeats": [],
@@ -132,13 +173,22 @@
         {
           "id": "sec6",
           "file": "src/pages/index.astro",
-          "start": 978,
-          "end": 988,
-          "line": 28,
+          "start": 1162,
+          "end": 1205,
+          "line": 27,
           "kind": "component",
           "sectionType": "studio",
           "label": "Studio",
-          "fields": [],
+          "fields": [
+            "studio-careers",
+            "studio-heading",
+            "studio-lead",
+            "studio-photos[].alt",
+            "studio-photos[].src",
+            "studio-roles-heading",
+            "studio-roles[].place",
+            "studio-roles[].title"
+          ],
           "component": "src/components/Studio.astro",
           "props": [],
           "repeats": [],
@@ -147,13 +197,23 @@
         {
           "id": "sec7",
           "file": "src/pages/index.astro",
-          "start": 993,
-          "end": 1004,
-          "line": 29,
+          "start": 1210,
+          "end": 1254,
+          "line": 28,
           "kind": "component",
           "sectionType": "journal",
           "label": "Journal",
-          "fields": [],
+          "fields": [
+            "journal-heading",
+            "journal-read-label",
+            "journal-stories[].alt",
+            "journal-stories[].date",
+            "journal-stories[].kind",
+            "journal-stories[].read",
+            "journal-stories[].src",
+            "journal-stories[].text",
+            "journal-stories[].title"
+          ],
           "component": "src/components/Journal.astro",
           "props": [],
           "repeats": [],
@@ -162,13 +222,17 @@
         {
           "id": "sec8",
           "file": "src/pages/index.astro",
-          "start": 1009,
-          "end": 1016,
-          "line": 30,
+          "start": 1259,
+          "end": 1299,
+          "line": 29,
           "kind": "component",
           "sectionType": "faq",
           "label": "Faq",
-          "fields": [],
+          "fields": [
+            "faq-heading",
+            "faq-questions[].a",
+            "faq-questions[].q"
+          ],
           "component": "src/components/Faq.astro",
           "props": [],
           "repeats": [],
@@ -177,19 +241,36 @@
         {
           "id": "sec9",
           "file": "src/pages/index.astro",
-          "start": 1021,
-          "end": 1032,
-          "line": 31,
+          "start": 1304,
+          "end": 1348,
+          "line": 30,
           "kind": "component",
           "sectionType": "contact",
           "label": "Contact",
-          "fields": [],
+          "fields": [
+            "contact-company-label",
+            "contact-email",
+            "contact-email-label",
+            "contact-error",
+            "contact-heading",
+            "contact-lead",
+            "contact-message-label",
+            "contact-name-label",
+            "contact-offices[].city",
+            "contact-offices[].phone",
+            "contact-offices[].street",
+            "contact-offices[].town",
+            "contact-submit",
+            "contact-success",
+            "contact-topic-label"
+          ],
           "component": "src/components/Contact.astro",
           "props": [],
           "repeats": [],
           "variants": []
         }
-      ]
+      ],
+      "sectionsWrapped": true
     }
   ],
   "components": [
@@ -201,7 +282,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 2,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -216,7 +297,8 @@
       ],
       "props": [
         "label",
-        "class"
+        "class",
+        "bcmsBindings"
       ],
       "literals": {
         "text": 0,
@@ -234,7 +316,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 2,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -249,7 +331,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 12,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -264,7 +346,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 1,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -279,12 +361,12 @@
       ],
       "props": [],
       "literals": {
-        "text": 17,
-        "image": 1,
-        "link": 6,
+        "text": 0,
+        "image": 0,
+        "link": 0,
         "video": 0
       },
-      "sectionCandidate": true
+      "sectionCandidate": false
     },
     {
       "id": "src/components/Hero.astro",
@@ -294,9 +376,9 @@
       ],
       "props": [],
       "literals": {
-        "text": 3,
-        "image": 1,
-        "link": 1,
+        "text": 0,
+        "image": 0,
+        "link": 0,
         "video": 0
       },
       "sectionCandidate": true
@@ -309,7 +391,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 1,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -324,7 +406,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 2,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -339,12 +421,12 @@
       ],
       "props": [],
       "literals": {
-        "text": 13,
+        "text": 0,
         "image": 0,
-        "link": 7,
+        "link": 0,
         "video": 0
       },
-      "sectionCandidate": true
+      "sectionCandidate": false
     },
     {
       "id": "src/components/Statement.astro",
@@ -354,7 +436,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 4,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -369,7 +451,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 3,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -384,7 +466,7 @@
       ],
       "props": [],
       "literals": {
-        "text": 2,
+        "text": 0,
         "image": 0,
         "link": 0,
         "video": 0
@@ -402,15 +484,23 @@
         "description"
       ],
       "literals": {
-        "text": 1,
+        "text": 0,
         "image": 0,
-        "link": 1,
+        "link": 0,
         "video": 0
       },
       "sectionCandidate": false
     }
   ],
   "layout": [
+    {
+      "file": "src/components/Footer.astro",
+      "role": "footer"
+    },
+    {
+      "file": "src/components/Navigation.astro",
+      "role": "nav"
+    },
     {
       "file": "src/layouts/Layout.astro",
       "role": "layout"
@@ -426,7 +516,7 @@
   "forms": [
     {
       "file": "src/components/Contact.astro",
-      "line": 30,
+      "line": 33,
       "templates": [
         "src/pages/index.astro"
       ],
@@ -437,7 +527,7 @@
     },
     {
       "file": "src/components/Footer.astro",
-      "line": 41,
+      "line": 42,
       "templates": [
         "src/pages/index.astro"
       ],
@@ -450,9 +540,7 @@
   "media": {
     "images": 7,
     "videos": 0,
-    "remoteHosts": [
-      "images.unsplash.com"
-    ],
+    "remoteHosts": [],
     "overPolicy": []
   },
   "styles": {

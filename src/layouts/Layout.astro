@@ -1,5 +1,4 @@
 ---
-import { bcmsLayout } from "../bcms-content";
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -41,7 +40,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 </script>
 </head>
 <body class="m-text">
-<a class="skip" href={bcmsLayout("layout:skip.link.href", "#main", "href")} data-bcms-layout-field="layout:layout:skip.link.label" data-bcms-kind="text" data-bcms-props="layout:layout:skip.link.href|url|href">{bcmsLayout("layout:skip.link.label", "Skip to content")}</a>
+<a class="skip" href="#main">Skip to content</a>
 <Navigation />
 <slot />
 <Footer />
